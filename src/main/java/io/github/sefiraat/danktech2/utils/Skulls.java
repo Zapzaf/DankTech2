@@ -1,7 +1,6 @@
 package io.github.sefiraat.danktech2.utils;
 
-import io.github.thebusybiscuit.slimefun4.libraries.dough.skins.PlayerHead;
-import io.github.thebusybiscuit.slimefun4.libraries.dough.skins.PlayerSkin;
+import io.github.thebusybiscuit.slimefun4.utils.SlimefunUtils;
 import lombok.Getter;
 import org.bukkit.inventory.ItemStack;
 
@@ -57,7 +56,8 @@ public enum Skulls {
     }
 
     public ItemStack getPlayerHead() {
-        return PlayerHead.getItemStack(PlayerSkin.fromHashCode(hash));
+        // Slimefun builds the head the 26.3-safe way (dough's PlayerHead crashes on 26.x)
+        return SlimefunUtils.getCustomHead(hash);
     }
 
 }
